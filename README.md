@@ -115,3 +115,18 @@ Hola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar e
 
 
 # 🐢 Proyecto RII 3: Sprint 4 - Grupo 11 🐢
+!!!!!ola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar el entorno simulado del laboratorio F1L3 en Gazebo y cargar nuestro mapa para navegar con Nav2 y RViz2 #CAMBIAR ESTO#
+
+1. Abre tu terminal (`Ctrl+ALT+T`).
+2. Copia este comando, pégalo en la terminal y presiona Enter para descargar nuestro repositorio:
+   `git clone https://github.com/joseg090606-collab/g11_prii3_ws.git`
+
+##Paso 1: Compilar y Configurar el Entorno
+1. Entra a la carpeta que acabamos de descargar copiando esto y presionando Enter:
+   `cd g11_prii3_ws`
+2. Ahora vamos a compilar los paquetes del proyecto. Copia esto, pégalo y presiona Enter:
+   `colcon build`
+3. Guarda el entorno y el modelo de TurtleBot3 en tu sistema para no tener que repetirlos en cada terminal nueva (solo se hace una vez):
+   `echo "source ~/g11_prii3_ws/install/setup.bash" >> ~/.bashrc` // 
+   `echo "export TURTLEBOT3_MODEL=waffle" >> ~/.bashrc` // 
+   `source ~/.bashrc`
