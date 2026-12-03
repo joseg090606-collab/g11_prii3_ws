@@ -4,13 +4,11 @@ from std_msgs.msg import String
 from nav_msgs.msg import Odometry
 from geometry_msgs.msg import Twist
 
-
 def main():
     rclpy.init()
-    node = rclpy.create_node('vision_navigation')
+    node = rclpy.create_node('navegacion_vision')
 
-    ROBOT_ID = 51 #CAMBIAR ESTA ID, NO OLVIDAR, NO OLVIDAR, NO OLVIDAR
-    CENTRO = (320.0, 240.0)
+    ROBOT_ID = 51
     pos = {}
     yaw = 0.0
     ruta = [20, 21, 22, 23, 'CENTRO']
@@ -33,16 +31,24 @@ def main():
 
     def loop():
         nonlocal paso
-        if paso >= len(ruta) or ROBOT_ID not in pos:
+        if paso >= len(ruta):
             pub.publish(Twist())
+            node.get_logger().info('Recorrido por vision completado.', throttle_duration_sec=5.0)
             return
 
         obj = ruta[paso]
-        if obj != 'CENTRO' and obj not in pos:
+        faltan = [k for k in ([ROBOT_ID, 20, 21, 22, 23] if obj == 'CENTRO' else [ROBOT_ID, obj]) if k not in pos]
+        if faltan:
             pub.publish(Twist())
+            node.get_logger().info(f'Esperando ArUcos {faltan} (vistos: {list(pos.keys())})', throttle_duration_sec=1.5)
             return
 
-        tx, ty = CENTRO if obj == 'CENTRO' else pos[obj]
+        if obj == 'CENTRO':
+            tx = sum(pos[i][0] for i in [20, 21, 22, 23]) / 4.0
+            ty = sum(pos[i][1] for i in [20, 21, 22, 23]) / 4.0
+        else:
+            tx, ty = pos[obj]
+
         rx, ry = pos[ROBOT_ID]
         dx, dy = tx - rx, -(ty - ry)
 
@@ -57,9 +63,10 @@ def main():
         if abs(err) > 0.25:
             cmd.angular.z = max(-0.8, min(0.8, 1.5 * err))
         else:
-            cmd.linear.x = 0.12
+            cmd.linear.x = 0.15
             cmd.angular.z = max(-0.5, min(0.5, 1.2 * err))
         pub.publish(cmd)
+        node.get_logger().info(f'Yendo a {obj} | dist={math.hypot(dx, dy):.1f}px | v={cmd.linear.x:.2f} w={cmd.angular.z:.2f}', throttle_duration_sec=1.0)
 
     node.create_timer(0.1, loop)
     rclpy.spin(node)

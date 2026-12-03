@@ -3,11 +3,10 @@ import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator
 
-
 def main():
     rclpy.init()
     nav = BasicNavigator()
-    time.sleep(2.0)  # Espera a que Nav2 esté listo (sin AMCL en Eurobot)
+    time.sleep(2.0)
 
     puntos = [
         (0.60, 0.60),
@@ -32,7 +31,6 @@ def main():
         nav.get_logger().info(f'Punto ({x}, {y}) completado.')
 
     rclpy.shutdown()
-
 
 if __name__ == '__main__':
     main()
