@@ -146,7 +146,8 @@ Opción 2: Navegación por Odometría
       `ros2 launch eurobot_gazebo eurobot_world.launch.py aruco:=53`
 2. Terminal 2: Abre una segunda terminal y arranca la pila de navegación junto con RViz2:
       `ros2 launch eurobot_gazebo navigation.launch.py`
-3. Terminal 3: Abre una segunda terminal y lanza el paquete en modo odometría:
+3. En la barra superior de RViz2, haz clic en 2D Pose Estimate.
+4. Terminal 3: Abre una segunda terminal y lanza el paquete en modo odometría:
       `ros2 launch g11_prii3_eurobot eurobot.launch.py modo:=odom`
 
 ##Paso 2B: Ejecutar en el Robot Real (Tablero Físico) (ESTE PASO CAMBIAR LUEGO HASTA QUE NOS SALGA BIEN CONECTARNOS AL ROBOT)
@@ -164,5 +165,8 @@ Opción 1: Navegación por Visión con ArUcos en el Robot Real
    
 Opción 2: Navegación por Odometría en el Robot Real
 1. Coloca el robot físico en el centro del tablero mirando hacia el frente y reinicia el bringup de la Terminal 1 para poner /odom a (0, 0).
-2. Terminal 2 (PC - Navegación por Odometría): Ejecuta el recorrido guiado por odometría:
+2. Terminal 1: Abre una terminal y arranca la pila de navegación junto con RViz2:
+      `ros2 launch eurobot_gazebo navigation.launch.py`
+3. En la barra superior de RViz2, haz clic en 2D Pose Estimate.
+4. Terminal 2 (PC - Navegación por Odometría): Ejecuta el recorrido guiado por odometría:
       `ros2 launch g11_prii3_eurobot eurobot.launch.py mode:=odom`
