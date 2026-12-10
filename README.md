@@ -149,7 +149,7 @@ Opción 2: Navegación por Odometría (PBI 4.2)
 
 ##Paso 2B: Ejecutar en el Robot Real (Tablero Físico) (ESTE PASO CAMBIAR LUEGO HASTA QUE NOS SALGA BIEN CONECTARNOS AL ROBOT)
 1. Asegúrate de que tu PC y el robot real están conectados a la misma red y comparten el mismo ROS_DOMAIN_ID:
-      `export ROS_DOMAIN_ID=<NUMERO_DE_DOMINIO>`
+      `export ROS_DOMAIN_ID=233`
 2. Terminal 1 (SSH al Robot): Conéctate al robot físico y arranca su bringup de motores y odometría (sin abrir Gazebo):
       `ssh -X jetbot@192.168.111.233` //
       `ros2 launch <paquete_robot> <bringup>.launch.py`
