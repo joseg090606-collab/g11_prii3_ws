@@ -135,7 +135,7 @@ Hola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar e
    `source ~/.bashrc`
    
 ##Paso 2A: Ejecutar en Simulación (Gazebo)
-Opción 1: Navegación por Visión con ArUcos
+Opcion 1: Navegacion por vision con ArUcos
 1. Terminal 1 (Gazebo): Lanza el mundo simulado del tablero de Eurobot con el marcador ArUco 53 montado sobre el robot:
       `ros2 launch eurobot_gazebo eurobot_world.launch.py aruco:=53`
 2. Terminal 2 (Visión + Navegación IBVS): Abre una segunda terminal y arranca simultáneamente el detector cenital de ArUcos y el controlador visual:
@@ -150,7 +150,7 @@ Opción 2: Navegación por Odometría
 4. Terminal 3: Abre una segunda terminal y lanza el paquete en modo odometría:
       `ros2 launch g11_prii3_eurobot eurobot.launch.py modo:=odom`
 
-##Paso 2B: Ejecutar en el Robot Real (Tablero Físico) (ESTE PASO CAMBIAR LUEGO HASTA QUE NOS SALGA BIEN CONECTARNOS AL ROBOT)
+##Paso 2B: Ejecutar en el Robot Real (Tablero Físico)
 1. Asegúrate de que tu PC y el robot real están conectados a la misma red y comparten el mismo ROS_DOMAIN_ID:
       `export ROS_DOMAIN_ID=133`
 2. Terminal 1 (SSH al Robot): Conéctate al robot físico y arranca su bringup de motores y odometría (sin abrir Gazebo):
