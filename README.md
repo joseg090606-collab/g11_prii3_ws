@@ -114,12 +114,15 @@ Hola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar e
 
 
 
+
 # 🐢 Proyecto RII 3: Sprint 4 - Grupo 11 🐢
-!!!!!ola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar el entorno simulado del laboratorio F1L3 en Gazebo y cargar nuestro mapa para navegar con Nav2 y RViz2 #CAMBIAR ESTO#
+
+Hola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar el tablero de Eurobot (tanto en simulación con Gazebo como en el robot real) y ejecutar la navegación autónoma guiada por visión (ArUcos IBVS) y por odometría.
 
 1. Abre tu terminal (`Ctrl+ALT+T`).
 2. Copia este comando, pégalo en la terminal y presiona Enter para descargar nuestro repositorio:
-   `git clone https://github.com/joseg090606-collab/g11_prii3_ws.git`
+   ```bash
+   git clone [https://github.com/joseg090606-collab/g11_prii3_ws.git](https://github.com/joseg090606-collab/g11_prii3_ws.git)
 
 ##Paso 1: Compilar y Configurar el Entorno
 1. Entra a la carpeta que acabamos de descargar copiando esto y presionando Enter:
@@ -128,5 +131,36 @@ Hola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar e
    `colcon build`
 3. Guarda el entorno y el modelo de TurtleBot3 en tu sistema para no tener que repetirlos en cada terminal nueva (solo se hace una vez):
    `echo "source ~/g11_prii3_ws/install/setup.bash" >> ~/.bashrc` // 
-   `echo "export TURTLEBOT3_MODEL=waffle" >> ~/.bashrc` // 
+   `echo "export TURTLEBOT3_MODEL=burger" >> ~/.bashrc` // 
    `source ~/.bashrc`
+   
+##Paso 2A: Ejecutar en Simulación (Gazebo)
+Opción 1: Navegación por Visión con ArUcos
+1. Terminal 1 (Gazebo): Lanza el mundo simulado del tablero de Eurobot con el marcador ArUco 53 montado sobre el robot:
+      `ros2 launch eurobot_gazebo eurobot_world.launch.py aruco:=53`
+2. Terminal 2 (Visión + Navegación IBVS): Abre una segunda terminal y arranca simultáneamente el detector cenital de ArUcos y el controlador visual:
+      `ros2 launch g11_prii3_eurobot eurobot.launch.py`
+
+Opción 2: Navegación por Odometría (PBI 4.2)
+1. Terminal 1 (Gazebo): Con el mundo de Eurobot lanzado:
+      `ros2 launch eurobot_gazebo eurobot_world.launch.py aruco:=53`
+2. Terminal 2 (Navegación por Odometría): Abre una segunda terminal y lanza el paquete en modo odometría:
+      `ros2 launch g11_prii3_eurobot eurobot.launch.py mode:=odom`
+
+##Paso 2B: Ejecutar en el Robot Real (Tablero Físico) (ESTE PASO CAMBIAR LUEGO HASTA QUE NOS SALGA BIEN CONECTARNOS AL ROBOT)
+1. Asegúrate de que tu PC y el robot real están conectados a la misma red y comparten el mismo ROS_DOMAIN_ID:
+      `export ROS_DOMAIN_ID=<NUMERO_DE_DOMINIO>`
+2. Terminal 1 (SSH al Robot): Conéctate al robot físico y arranca su bringup de motores y odometría (sin abrir Gazebo):
+      `ssh -X <usuario>@<IP_DEL_ROBOT>` //
+      `ros2 launch <paquete_robot> <bringup>.launch.py`
+
+Opción 1: Navegación por Visión con ArUcos en el Robot Real
+1. Terminal 2 (PC - Cámara USB Cenital): Con la cámara cenital conectada al PC enfocando todo el tablero, lanza el driver remapeando el topic de imagen:
+      `ros2 run v4l2_camera v4l2_camera_node --ros-args -r /image_raw:=/overhead_camera/image_raw`
+2. Terminal 3 (PC - Visión + Navegación IBVS): Coloca el robot en el centro del tablero y arranca el detector de ArUcos y la navegación visual:
+      `ros2 launch g11_prii3_eurobot eurobot.launch.py`
+   
+Opción 2: Navegación por Odometría en el Robot Real
+1. Coloca el robot físico en el centro del tablero mirando hacia el frente y reinicia el bringup de la Terminal 1 para poner /odom a (0, 0).
+2. Terminal 2 (PC - Navegación por Odometría): Ejecuta el recorrido guiado por odometría:
+      `ros2 launch g11_prii3_eurobot eurobot.launch.py mode:=odom`
