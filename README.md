@@ -141,11 +141,13 @@ Opción 1: Navegación por Visión con ArUcos
 2. Terminal 2 (Visión + Navegación IBVS): Abre una segunda terminal y arranca simultáneamente el detector cenital de ArUcos y el controlador visual:
       `ros2 launch g11_prii3_eurobot eurobot.launch.py`
 
-Opción 2: Navegación por Odometría (PBI 4.2)
+Opción 2: Navegación por Odometría
 1. Terminal 1 (Gazebo): Con el mundo de Eurobot lanzado:
       `ros2 launch eurobot_gazebo eurobot_world.launch.py aruco:=53`
-2. Terminal 2 (Navegación por Odometría): Abre una segunda terminal y lanza el paquete en modo odometría:
-      `ros2 launch g11_prii3_eurobot eurobot.launch.py mode:=odom`
+2. Terminal 2: Abre una segunda terminal y arranca la pila de navegación junto con RViz2:
+      `ros2 launch eurobot_gazebo navigation.launch.py`
+3. Terminal 3: Abre una segunda terminal y lanza el paquete en modo odometría:
+      `ros2 launch g11_prii3_eurobot eurobot.launch.py modo:=odom`
 
 ##Paso 2B: Ejecutar en el Robot Real (Tablero Físico) (ESTE PASO CAMBIAR LUEGO HASTA QUE NOS SALGA BIEN CONECTARNOS AL ROBOT)
 1. Asegúrate de que tu PC y el robot real están conectados a la misma red y comparten el mismo ROS_DOMAIN_ID:
