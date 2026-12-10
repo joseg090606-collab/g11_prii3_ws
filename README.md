@@ -152,7 +152,7 @@ Opción 2: Navegación por Odometría (PBI 4.2)
       `export ROS_DOMAIN_ID=133`
 2. Terminal 1 (SSH al Robot): Conéctate al robot físico y arranca su bringup de motores y odometría (sin abrir Gazebo):
       `ssh -X jetbot@192.168.111.233` //
-      `ros2 launch <paquete_robot> <bringup>.launch.py`
+      `ros2 launch jetbot_pro_ros2 jetbot.py`
 
 Opción 1: Navegación por Visión con ArUcos en el Robot Real
 1. Terminal 2 (PC - Cámara USB Cenital): Con la cámara cenital conectada al PC enfocando todo el tablero, lanza el driver remapeando el topic de imagen:
