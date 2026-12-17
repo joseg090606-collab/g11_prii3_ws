@@ -137,7 +137,10 @@ Hola, aquí tienes los pasos sencillos para descargar nuestro proyecto, lanzar e
 Opcion 1: Navegacion por vision con ArUcos
 1. Terminal 1 (Gazebo): Lanza el mundo simulado del tablero de Eurobot con el marcador ArUco 53 montado sobre el robot:
       `ros2 launch eurobot_gazebo eurobot_world.launch.py aruco:=53`
-2. Terminal 2 (Visión + Navegación IBVS): Abre una segunda terminal y arranca simultáneamente el detector cenital de ArUcos y el controlador visual:
+2. Terminal 2: Abre una segunda terminal y arranca la pila de navegación junto con RViz2:
+      `ros2 launch eurobot_gazebo navigation.launch.py`
+3. En la barra superior de RViz2, haz clic en 2D Pose Estimate.
+4. Terminal 2 (Visión + Navegación IBVS): Abre una segunda terminal y arranca simultáneamente el detector cenital de ArUcos y el controlador visual:
       `ros2 launch g11_prii3_eurobot eurobot.launch.py`
 
 Opción 2: Navegación por Odometría
